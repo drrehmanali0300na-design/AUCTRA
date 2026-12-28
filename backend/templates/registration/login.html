@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Login — AUCTRA{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="form-card">
+    <span class="eyebrow">AUCTRA</span>
+    <h1 style="font-size:2rem">Welcome back</h1>
+    <p class="muted">Log in to bid, watch lots and manage your listings.</p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form %}
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}{{ field.errors }}
+        {% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}
+      {% endfor %}
+      <button class="btn btn-block" type="submit">Log In</button>
+    </form>
+    <p class="small muted" style="margin-top:1rem"><a href="{% url 'password_reset' %}">Forgot your password?</a> · New to AUCTRA? <a href="{% url 'register' %}">Create an account</a></p>
+  </div>
+</section>
+{% endblock %}

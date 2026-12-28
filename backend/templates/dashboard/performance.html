@@ -1,0 +1,47 @@
+{% extends "dashboard/base.html" %}
+{% load auctra_tags %}
+{% block title %}Auction Performance — AUCTRA{% endblock %}
+{% block dash_content %}
+
+<h1>Auction Performance</h1>
+<p class="muted">Total sales revenue: <b style="color:var(--cyan)">{{ revenue|money }}</b></p>
+<div class="card" style="padding:1.4rem;margin-bottom:1.4rem">
+<h3>Bids &amp; views by listing</h3>
+<canvas id="perf-chart" height="220" aria-label="Performance chart"></canvas>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Listing</th><th>Status</th><th>Views</th><th>Bids</th><th>Current price</th></tr></thead>
+<tbody>{% for l in listings %}<tr><td><a href="{{ l.get_absolute_url }}">{{ l.title }}</a></td>
+<td>{{ l.status_label }}</td><td>{{ l.views }}</td><td>{{ l.bid_total }}</td><td>{{ l.current_price|money }}</td></tr>
+{% empty %}<tr><td colspan="5" class="muted">No listings yet.</td></tr>{% endfor %}</tbody></table></div>
+{{ chart|json_script:"chart-data" }}
+<script>
+(function(){
+  var data = JSON.parse(document.getElementById("chart-data").textContent);
+  var canvas = document.getElementById("perf-chart");
+  if (!canvas || !data.length) return;
+  var ctx = canvas.getContext("2d");
+  function draw(){
+    var w = canvas.clientWidth, h = 220;
+    canvas.width = w; canvas.height = h;
+    var max = Math.max.apply(null, data.map(function(d){return Math.max(d.bids, d.views);}).concat([1]));
+    var bw = Math.min(64, (w - 40) / data.length / 2.4);
+    ctx.font = "11px system-ui"; ctx.fillStyle = "#94A3B8";
+    data.forEach(function(d, i){
+      var x = 30 + i * ((w - 50) / data.length);
+      var bh = (d.bids / max) * (h - 60), vh = (d.views / max) * (h - 60);
+      ctx.fillStyle = "#2563EB"; ctx.fillRect(x, h - 34 - bh, bw, bh);
+      ctx.fillStyle = "#38BDF8"; ctx.fillRect(x + bw + 4, h - 34 - vh, bw, vh);
+      ctx.fillStyle = "#94A3B8";
+      ctx.save(); ctx.translate(x, h - 26); ctx.rotate(-0.5);
+      ctx.fillText(d.title.slice(0, 16), 0, 10); ctx.restore();
+    });
+    ctx.fillStyle = "#2563EB"; ctx.fillRect(w - 170, 8, 12, 12);
+    ctx.fillStyle = "#F8FAFC"; ctx.fillText("Bids", w - 152, 18);
+    ctx.fillStyle = "#38BDF8"; ctx.fillRect(w - 100, 8, 12, 12);
+    ctx.fillStyle = "#F8FAFC"; ctx.fillText("Views", w - 82, 18);
+  }
+  draw(); window.addEventListener("resize", draw);
+})();
+</script>
+
+{% endblock %}

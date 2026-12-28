@@ -1,0 +1,17 @@
+{% extends "dashboard/base.html" %}
+{% load auctra_tags %}
+{% block title %}My Bids — AUCTRA{% endblock %}
+{% block dash_content %}
+
+<h1>My Bids</h1><p class="muted">Auctions you are bidding on, with your latest bid on each.</p>
+<div class="table-wrap"><table><thead><tr><th>Auction</th><th>Your bid</th><th>Current price</th><th>Status</th><th>Ends</th><th></th></tr></thead>
+<tbody>{% for row in rows %}<tr>
+<td><a href="{{ row.listing.get_absolute_url }}">{{ row.listing.title }}</a></td>
+<td>{{ row.bid.amount|money }}</td><td>{{ row.listing.current_price|money }}</td>
+<td>{% if row.leading %}<b style="color:var(--green)">Leading</b>{% elif row.listing.is_live %}<b style="color:var(--red)">Outbid</b>{% else %}{{ row.listing.status_label }}{% endif %}</td>
+<td>{% if row.listing.is_live %}<span class="countdown" data-countdown="{{ row.listing.end_at|date:'c' }}">--:--:--</span>{% else %}{{ row.listing.end_at|date:"M j" }}{% endif %}</td>
+<td><a class="btn btn-sm" href="{{ row.listing.get_absolute_url }}">View</a></td></tr>
+{% empty %}<tr><td colspan="6" class="muted">You have not bid yet. <a href="{% url 'auction_list' %}">Browse live auctions</a>.</td></tr>{% endfor %}
+</tbody></table></div>
+
+{% endblock %}

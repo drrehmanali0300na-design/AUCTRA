@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Contact AUCTRA{% endblock %}
+{% block content %}
+<section class="section"><div class="container" style="max-width:760px">
+<span class="eyebrow">Contact Us</span>
+<h1>Talk to the AUCTRA team.</h1>
+<p class="muted">Questions about a lot, a bid that did not go through, or selling something of
+your own? Send us a message below. A person — usually the same two or three people — reads
+every one, and we reply within one business day.</p>
+<p class="muted">If your auction ends tonight and something is wrong, do not just use this form:
+call us and mention the lot title, and we will look at it while there is still time to fix it.</p>
+<div class="form-card" style="margin-top:1.6rem">
+<form method="post" novalidate>
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form %}
+    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {{ field }}{{ field.errors }}
+  {% endfor %}
+  <button class="btn btn-block" type="submit">Send Message</button>
+</form>
+</div>
+<p class="muted" style="margin-top:1.6rem"><b style="color:var(--text)">AUCTRA (Pvt) Ltd</b><br>
+14-B Main Boulevard, Gulberg III<br>
+Lahore, Pakistan</p>
+<p class="muted">Phone: <a href="tel:+924235770142">+92 42 3577 0142</a><br>
+WhatsApp: <a href="tel:+923215550142">+92 321 555 0142</a><br>
+Email: support@auctra.example</p>
+<p class="muted small">Support hours: Monday to Saturday, 10:00am – 7:00pm PKT. Closed Sundays
+and public holidays, though auctions ending on a Sunday still get a check from whoever is on
+call. Visiting the office? Please call first — we are a small team and not always at our desks.</p>
+</div></section>
+{% endblock %}

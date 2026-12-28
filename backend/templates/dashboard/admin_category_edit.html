@@ -1,0 +1,13 @@
+{% extends "dashboard/base.html" %}
+{% load auctra_tags %}
+{% block title %}Edit Category — AUCTRA{% endblock %}
+{% block dash_content %}
+
+<h1>Edit Category</h1>
+<div class="form-card" style="max-width:560px">
+<form method="post" novalidate>{% csrf_token %}
+{% for field in form %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}{% endfor %}
+<button class="btn" type="submit">Save Category</button>
+<a class="btn btn-ghost" href="{% url 'admin_categories' %}">Back</a></form></div>
+
+{% endblock %}

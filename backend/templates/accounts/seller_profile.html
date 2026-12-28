@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load auctra_tags %}
+{% block title %}{{ seller.profile.name }} — AUCTRA Seller{% endblock %}
+{% block content %}
+<section class="section"><div class="container">
+<div class="card" style="padding:2rem;display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap">
+  <span class="avatar" style="width:84px;height:84px;font-size:1.8rem">{{ seller.username|initials }}</span>
+  <div>
+    <h1 style="font-size:2.2rem">{{ seller.profile.name }}</h1>
+    <p class="muted">@{{ seller.username }}{% if seller.profile.location %} · 📍 {{ seller.profile.location }}{% endif %}
+      · Member since {{ seller.date_joined|date:"F Y" }}
+      {% if avg_rating %}· <span style="color:var(--amber)">★ {{ avg_rating|floatformat:1 }}</span>{% endif %}</p>
+    {% if seller.profile.bio %}<p class="muted">{{ seller.profile.bio }}</p>{% endif %}
+  </div>
+</div>
+<h2 style="margin-top:2.4rem">Active Listings</h2>
+<div class="grid grid-4">
+  {% for listing in listings %}{% include "partials/auction_card.html" %}
+  {% empty %}<div class="card empty">No active listings from this seller right now.</div>{% endfor %}
+</div>
+<h2 style="margin-top:2.4rem">Seller Reviews</h2>
+<div class="grid grid-3">
+  {% for review in reviews %}
+  <div class="card testimonial">
+    <div class="stars">{% for i in "12345" %}{% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}{% endfor %}</div>
+    <p>“{{ review.comment|default:"Great seller." }}”</p>
+    <p class="muted small">— {{ review.reviewer.username }}, {{ review.created_at|date:"M j, Y" }}</p>
+  </div>
+  {% empty %}<div class="card empty">No reviews yet.</div>{% endfor %}
+</div>
+</div></section>
+{% endblock %}

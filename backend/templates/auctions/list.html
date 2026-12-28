@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}All Auctions — AUCTRA{% endblock %}
+{% block content %}
+<section class="section"><div class="container">
+<span class="eyebrow">Marketplace</span>
+<h1>All Auctions</h1>
+<p class="muted">{{ result_count }} lot{{ result_count|pluralize }} found.</p>
+<form class="filters" method="get">
+  <div><label for="q">Search</label><input id="q" type="search" name="q" value="{{ q }}" placeholder="Title, brand, seller…"></div>
+  <div><label for="category">Category</label>
+    <select id="category" name="category"><option value="">All categories</option>
+      {% for cat in categories %}<option value="{{ cat.slug }}" {% if category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>{% endfor %}
+    </select></div>
+  <div><label for="status">Status</label>
+    <select id="status" name="status">
+      <option value="active" {% if status == 'active' %}selected{% endif %}>Live now</option>
+      <option value="upcoming" {% if status == 'upcoming' %}selected{% endif %}>Upcoming</option>
+      <option value="featured" {% if status == 'featured' %}selected{% endif %}>Featured</option>
+      <option value="completed" {% if status == 'completed' %}selected{% endif %}>Completed</option>
+      <option value="all" {% if status == 'all' %}selected{% endif %}>All</option>
+    </select></div>
+  <div><label for="sort">Sort by</label>
+    <select id="sort" name="sort">
+      <option value="ending" {% if sort == 'ending' %}selected{% endif %}>Ending soon</option>
+      <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest</option>
+      <option value="highest" {% if sort == 'highest' %}selected{% endif %}>Highest bid</option>
+      <option value="lowest" {% if sort == 'lowest' %}selected{% endif %}>Lowest price</option>
+      <option value="popular" {% if sort == 'popular' %}selected{% endif %}>Most bids</option>
+    </select></div>
+  <div class="row2">
+    <div><label for="min_price">Min price (Rs)</label><input id="min_price" type="number" step="0.01" min="0" name="min_price" value="{{ min_price }}"></div>
+    <div><label for="max_price">Max price (Rs)</label><input id="max_price" type="number" step="0.01" min="0" name="max_price" value="{{ max_price }}"></div>
+    <div style="display:flex;gap:.6rem"><button class="btn" type="submit">Filter</button>
+      <a class="btn btn-ghost" href="{% url 'auction_list' %}">Reset</a></div>
+  </div>
+</form>
+<div class="grid grid-4">
+  {% for listing in page %}{% include "partials/auction_card.html" %}
+  {% empty %}<div class="card empty" style="grid-column:1/-1">
+    <h3>No auctions match your filters</h3>
+    <p>Try a wider search, or <a href="{% url 'create_auction' %}">list an item yourself</a>.</p></div>{% endfor %}
+</div>
+{% if page.has_other_pages %}
+<nav class="pager" aria-label="Pagination">
+  {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&q={{ q }}&category={{ category }}&status={{ status }}&sort={{ sort }}">← Previous</a>{% endif %}
+  <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="?page={{ page.next_page_number }}&q={{ q }}&category={{ category }}&status={{ status }}&sort={{ sort }}">Next →</a>{% endif %}
+</nav>
+{% endif %}
+</div></section>
+{% endblock %}

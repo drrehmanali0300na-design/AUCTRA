@@ -1,0 +1,18 @@
+{% extends "dashboard/base.html" %}
+{% load auctra_tags %}
+{% block title %}Create Auction — AUCTRA{% endblock %}
+{% block dash_content %}
+
+<h1>{% if editing %}Edit Auction{% else %}Create Auction{% endif %}</h1>
+<p class="muted">List an item with clear photos, an honest description and a fair starting price.</p>
+<div class="form-card" style="max-width:820px">
+<form method="post" enctype="multipart/form-data" novalidate>
+{% csrf_token %}{{ form.non_field_errors }}
+{% for field in form %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>
+{{ field }}{{ field.errors }}
+{% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}{% endfor %}
+<button class="btn" type="submit">{% if editing %}Save Changes{% else %}Publish Auction{% endif %}</button>
+<a class="btn btn-ghost" href="{% url 'my_listings' %}">Cancel</a>
+</form></div>
+
+{% endblock %}

@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% load auctra_tags %}
+{% block title %}{{ listing.title }} — AUCTRA{% endblock %}
+{% block content %}
+<section class="section"><div class="container">
+<p class="small muted"><a href="{% url 'auction_list' %}">Auctions</a> /
+<a href="{% url 'auction_list' %}?category={{ listing.category.slug }}">{{ listing.category.name }}</a> / {{ listing.title }}</p>
+<div class="detail-grid">
+  <div>
+    <div class="gallery-main">
+      {% if listing.primary_image %}<img id="gallery-main-img" src="{{ listing.primary_image }}" alt="{{ listing.title }}">
+      {% else %}<div style="height:100%;display:grid;place-items:center;font-size:6rem">🔨</div>{% endif %}
+    </div>
+    {% if listing.images.count > 1 %}
+    <div class="thumbs">
+      {% for img in listing.images.all %}
+      <button type="button" data-src="{{ img.image.url }}" class="{% if forloop.first %}active{% endif %}">
+        <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:listing.title }}"></button>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <h1 style="margin-top:1.6rem">{{ listing.title }}</h1>
+    <p class="muted">{{ listing.category.name }} · {{ listing.get_condition_display }}
+      {% if listing.location %}· 📍 {{ listing.location }}{% endif %} · {{ listing.views }} views</p>
+    <h2>Description</h2>
+    <p class="muted">{{ listing.description|linebreaksbr }}</p>
+    {% if listing.spec_list %}
+    <h2>Specifications</h2>
+    <div class="table-wrap"><table>
+      {% for spec in listing.spec_list %}<tr><td>{{ spec }}</td></tr>{% endfor %}
+    </table></div>
+    {% endif %}
+    <h2 style="margin-top:2rem">Bid History</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Bidder</th><th>Amount</th><th>Time</th></tr></thead>
+      <tbody id="bid-history-body">
+      {% for bid in bids %}
+        <tr><td>{{ bid.bidder.username }}{% if forloop.first %} <span class="badge-dot" style="background:var(--blue)">Highest</span>{% endif %}</td>
+        <td>{{ bid.amount|money }}</td><td>{{ bid.created_at|date:"M j, H:i" }}</td></tr>
+      {% empty %}<tr><td colspan="3" class="muted">No bids yet — be the first.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+
+    {% if user.is_authenticated and user.pk != listing.seller_id %}
+    <div class="grid grid-2" style="margin-top:2rem">
+      <div class="form-card">
+        <h3>Review this seller</h3>
+        <form method="post" action="{% url 'review_seller' listing.slug %}">
+          {% csrf_token %}
+          <label for="{{ review_form.rating.id_for_label }}">Rating (1–5)</label>{{ review_form.rating }}
+          <label for="{{ review_form.comment.id_for_label }}">Comment</label>{{ review_form.comment }}
+          <button class="btn btn-ghost btn-sm" type="submit">Publish review</button>
+        </form>
+      </div>
+      <div class="form-card">
+        <h3>Report this listing</h3>
+        <form method="post" action="{% url 'report_listing' listing.slug %}">
+          {% csrf_token %}
+          <label for="{{ report_form.reason.id_for_label }}">Reason</label>{{ report_form.reason }}
+          <label for="{{ report_form.details.id_for_label }}">Details</label>{{ report_form.details }}
+          <button class="btn btn-danger btn-sm" type="submit">Send report</button>
+        </form>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <aside class="card bid-panel" data-listing-id="{{ listing.pk }}">
+    <span class="status-chip" style="position:static;display:inline-block">
+      {% if listing.is_live %}<span class="pulse"></span>{% endif %}{{ listing.status_label }}</span>
+    <p class="small muted" style="margin-top:1rem">{% if listing.bid_count %}Current highest bid{% else %}Starting price{% endif %}</p>
+    <div class="big-price" id="current-price">{{ listing.current_price|money }}</div>
+    <p id="live-note" class="small" style="color:var(--cyan);min-height:1.2em"></p>
+    <div class="kv"><span class="muted">Time remaining</span>
+      {% if listing.is_live %}<span class="countdown" data-countdown="{{ listing.end_at|date:'c' }}">--:--:--</span>
+      {% elif listing.is_upcoming %}<span>Starts {{ listing.start_at|date:"M j, H:i" }}</span>
+      {% else %}<span>Closed</span>{% endif %}</div>
+    <div class="kv"><span class="muted">Total bids</span><b id="bid-count">{{ listing.bid_count }}</b></div>
+    <div class="kv"><span class="muted">Minimum next bid</span><b id="min-bid">{{ listing.minimum_next_bid|money }}</b></div>
+    <div class="kv"><span class="muted">Starting price</span><span>{{ listing.starting_price|money }}</span></div>
+    <div class="kv"><span class="muted">Ends</span><span>{{ listing.end_at|date:"M j, Y H:i" }}</span></div>
+
+    {% if result %}
+      <div class="alert" style="margin-top:1rem">
+        {% if result.winner %}🏆 Won by <b>{{ result.winner.username }}</b> for {{ result.final_price|money }}.
+        {% elif result.reserve_met == False %}Auction ended — reserve price was not met.
+        {% else %}Auction ended with no bids.{% endif %}
+      </div>
+    {% elif listing.is_live %}
+      {% if user.is_authenticated %}
+        {% if user.pk == listing.seller_id %}
+          <p class="alert" style="margin-top:1rem">This is your listing. Sellers cannot bid on their own auctions.</p>
+        {% else %}
+        <form method="post" action="{% url 'place_bid' listing.slug %}" style="margin-top:1.1rem">
+          {% csrf_token %}
+          <label for="bid-amount">Your bid (Rs)</label>
+          <input id="bid-amount" name="amount" type="number" step="0.01"
+                 min="{{ listing.minimum_next_bid }}" value="{{ listing.minimum_next_bid }}" required>
+          <button class="btn btn-block" type="submit">Place Bid</button>
+          <p class="small muted">Bids are binding and validated on our server.</p>
+        </form>
+        {% endif %}
+      {% else %}
+        <a class="btn btn-block" style="margin-top:1.1rem" href="{% url 'login' %}?next={{ request.path }}">Log in to bid</a>
+      {% endif %}
+    {% elif listing.is_upcoming %}
+      <p class="alert" style="margin-top:1rem">Bidding opens {{ listing.start_at|date:"M j, Y H:i" }}. Add it to your watchlist.</p>
+    {% endif %}
+
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'toggle_watchlist' listing.slug %}" style="margin-top:.8rem">
+      {% csrf_token %}
+      <button class="btn btn-ghost btn-block" type="submit">
+        {% if is_watching %}★ Watching — tap to remove{% else %}☆ Add to Watchlist{% endif %}</button>
+    </form>
+    {% endif %}
+
+    <div class="seller-line" style="margin-top:1.4rem">
+      <span class="avatar">{{ listing.seller.username|initials }}</span>
+      <div>
+        <a href="{% url 'seller_profile' listing.seller.username %}"><b>{{ listing.seller.profile.name }}</b></a>
+        <div class="small muted">Seller{% if listing.seller.profile.location %} · {{ listing.seller.profile.location }}{% endif %}</div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+{% if related %}
+<h2 style="margin-top:3rem">Related Auctions</h2>
+<div class="grid grid-4">
+  {% for listing in related %}{% include "partials/auction_card.html" %}{% endfor %}
+</div>
+{% endif %}
+</div></section>
+{% endblock %}

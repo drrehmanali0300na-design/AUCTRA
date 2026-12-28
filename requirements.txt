@@ -1,0 +1,17 @@
+Django==5.1.15
+djangorestframework==3.17.2
+channels==4.3.2
+daphne==4.1.2
+Pillow==13.0.0
+# Pinned for older Intel Macs: newer autobahn/twisted pull in
+# cbor2/cryptography versions with no prebuilt wheel for those
+# machines, which fails trying to compile Rust code.
+autobahn==24.4.2
+twisted==24.11.0
+cryptography==44.0.3
+pyopenssl==24.3.0
+# Production extras (uncomment when deploying):
+# psycopg[binary]>=3.2
+# channels-redis>=4.2
+# gunicorn>=22
+# whitenoise>=6.7

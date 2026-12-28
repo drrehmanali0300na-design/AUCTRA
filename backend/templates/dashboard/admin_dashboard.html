@@ -1,0 +1,26 @@
+{% extends "dashboard/base.html" %}
+{% load auctra_tags %}
+{% block title %}Admin Dashboard — AUCTRA{% endblock %}
+{% block dash_content %}
+
+<h1>Admin Dashboard</h1><p class="muted">Platform health at a glance.</p>
+<div class="grid grid-4">
+<div class="card stat-card"><b>{{ users }}</b><span class="muted">Users</span></div>
+<div class="card stat-card"><b>{{ active_auctions }}</b><span class="muted">Active auctions</span></div>
+<div class="card stat-card"><b>{{ bids }}</b><span class="muted">Total bids</span></div>
+<div class="card stat-card"><b>{{ revenue|money }}</b><span class="muted">Sales volume</span></div>
+<div class="card stat-card"><b>{{ pending }}</b><span class="muted">Pending approval</span></div>
+<div class="card stat-card"><b>{{ open_reports }}</b><span class="muted">Open reports</span></div>
+<div class="card stat-card"><b>{{ messages_count }}</b><span class="muted">Unread messages</span></div>
+<div class="card stat-card"><b>{{ subscribers }}</b><span class="muted">Newsletter subscribers</span></div>
+</div>
+<div class="grid grid-2" style="margin-top:1.4rem">
+<div class="card" style="padding:1.4rem"><h3>Recent Bids</h3>
+{% for b in recent_bids %}<div class="kv"><span>{{ b.bidder.username }} → {{ b.listing.title|truncatechars:34 }}</span><b>{{ b.amount|money }}</b></div>
+{% empty %}<p class="muted">No bids yet.</p>{% endfor %}</div>
+<div class="card" style="padding:1.4rem"><h3>Recent Listings</h3>
+{% for l in recent_listings %}<div class="kv"><a href="{{ l.get_absolute_url }}">{{ l.title|truncatechars:38 }}</a><span>{{ l.status_label }}</span></div>
+{% empty %}<p class="muted">No listings yet.</p>{% endfor %}</div>
+</div>
+
+{% endblock %}

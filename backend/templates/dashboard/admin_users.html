@@ -1,0 +1,18 @@
+{% extends "dashboard/base.html" %}
+{% load auctra_tags %}
+{% block title %}User Management — AUCTRA{% endblock %}
+{% block dash_content %}
+
+<h1>User Management</h1>
+<div class="table-wrap"><table><thead><tr><th>User</th><th>Email</th><th>Role</th><th>Listings</th><th>Bids</th><th>Joined</th><th>Action</th></tr></thead>
+<tbody>{% for u in users %}<tr>
+<td><b>{{ u.username }}</b>{% if u.is_staff %} <span class="badge-dot" style="background:var(--blue)">Staff</span>{% endif %}
+{% if u.profile.is_suspended %} <span class="badge-dot">Suspended</span>{% endif %}</td>
+<td>{{ u.email }}</td><td>{{ u.profile.get_role_display }}</td><td>{{ u.listing_count }}</td><td>{{ u.bid_count }}</td>
+<td>{{ u.date_joined|date:"M j, Y" }}</td>
+<td>{% if not u.is_staff %}<form method="post" action="{% url 'admin_toggle_suspend' u.pk %}">{% csrf_token %}
+<button class="btn btn-sm {% if u.profile.is_suspended %}btn-ghost{% else %}btn-danger{% endif %}" type="submit">
+{% if u.profile.is_suspended %}Reinstate{% else %}Suspend{% endif %}</button></form>{% endif %}</td></tr>
+{% endfor %}</tbody></table></div>
+
+{% endblock %}

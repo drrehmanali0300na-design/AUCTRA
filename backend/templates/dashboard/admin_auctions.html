@@ -1,0 +1,28 @@
+{% extends "dashboard/base.html" %}
+{% load auctra_tags %}
+{% block title %}Auction Management — AUCTRA{% endblock %}
+{% block dash_content %}
+
+<h1>Auction Management</h1>
+<form method="get" class="newsletter" style="max-width:460px;margin-bottom:1.2rem">
+<select name="status" aria-label="Filter by status">
+<option value="">All statuses</option>
+<option value="pending" {% if status == 'pending' %}selected{% endif %}>Pending approval</option>
+<option value="active" {% if status == 'active' %}selected{% endif %}>Active</option>
+<option value="ended" {% if status == 'ended' %}selected{% endif %}>Ended</option>
+<option value="rejected" {% if status == 'rejected' %}selected{% endif %}>Rejected</option>
+<option value="cancelled" {% if status == 'cancelled' %}selected{% endif %}>Cancelled</option>
+</select><button class="btn" type="submit">Filter</button></form>
+<div class="table-wrap"><table><thead><tr><th>Title</th><th>Seller</th><th>Category</th><th>Status</th><th>Price</th><th>Actions</th></tr></thead>
+<tbody>{% for l in listings %}<tr>
+<td><a href="{{ l.get_absolute_url }}">{{ l.title }}</a>{% if l.is_featured %} ★{% endif %}</td>
+<td>{{ l.seller.username }}</td><td>{{ l.category.name }}</td><td>{{ l.status_label }}</td><td>{{ l.current_price|money }}</td>
+<td style="white-space:nowrap">
+<form method="post" action="{% url 'admin_auction_action' l.pk 'approve' %}" style="display:inline">{% csrf_token %}<button class="btn btn-sm" type="submit">Approve</button></form>
+<form method="post" action="{% url 'admin_auction_action' l.pk 'reject' %}" style="display:inline">{% csrf_token %}<button class="btn btn-sm btn-danger" type="submit">Reject</button></form>
+<form method="post" action="{% url 'admin_auction_action' l.pk 'feature' %}" style="display:inline">{% csrf_token %}<button class="btn btn-sm btn-ghost" type="submit">★</button></form>
+<form method="post" action="{% url 'admin_auction_action' l.pk 'cancel' %}" style="display:inline">{% csrf_token %}<button class="btn btn-sm btn-ghost" type="submit">Cancel</button></form>
+</td></tr>{% empty %}<tr><td colspan="6" class="muted">No auctions found.</td></tr>{% endfor %}
+</tbody></table></div>
+
+{% endblock %}

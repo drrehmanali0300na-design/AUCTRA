@@ -1,0 +1,25 @@
+{% extends "dashboard/base.html" %}
+{% load auctra_tags %}
+{% block title %}Dashboard — AUCTRA{% endblock %}
+{% block dash_content %}
+
+<h1>Dashboard</h1>
+<p class="muted">Welcome back, {{ user.profile.name }}. Here is your bidding at a glance.</p>
+<div class="grid grid-4">
+  <div class="card stat-card"><b>{{ active_bids }}</b><span class="muted">Active bids</span></div>
+  <div class="card stat-card"><b>{{ leading }}</b><span class="muted">Currently leading</span></div>
+  <div class="card stat-card"><b>{{ won_count }}</b><span class="muted">Auctions won</span></div>
+  <div class="card stat-card"><b>{{ watch_count }}</b><span class="muted">Watching</span></div>
+</div>
+<div class="grid grid-2" style="margin-top:1.4rem">
+  <div class="card" style="padding:1.4rem"><h3>Recent Bidding Activity</h3>
+    {% for bid in recent_bids %}<div class="kv"><a href="{{ bid.listing.get_absolute_url }}">{{ bid.listing.title }}</a><b>{{ bid.amount|money }}</b></div>
+    {% empty %}<p class="muted">No bids yet. <a href="{% url 'auction_list' %}">Find your first lot</a>.</p>{% endfor %}
+    <a class="btn btn-ghost btn-sm" style="margin-top:1rem" href="{% url 'bid_history' %}">Full bid history</a></div>
+  <div class="card" style="padding:1.4rem"><h3>Notifications</h3>
+    {% for n in notifications %}<div class="kv"><span>{% if not n.is_read %}● {% endif %}{{ n.title }}</span><span class="small muted">{{ n.created_at|date:"M j" }}</span></div>
+    {% empty %}<p class="muted">No notifications yet.</p>{% endfor %}
+    <a class="btn btn-ghost btn-sm" style="margin-top:1rem" href="{% url 'notifications' %}">All notifications</a></div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}About AUCTRA{% endblock %}
+{% block content %}
+<section class="section"><div class="container prose">
+<span class="eyebrow">About Us</span>
+<h1>Pakistan's auction floor, without the smoke-filled room.</h1>
+<p class="muted">AUCTRA started in Lahore after one too many deals done over blurry WhatsApp
+photos and "final price, bhai" messages at midnight. We thought buying a Submariner from
+Karachi, a Persian rug from an estate in Lahore, or a classic Mustang sitting in Islamabad
+should feel less like a gamble. So we built a proper auction floor: clear photos, honest
+descriptions, a visible bid history, and prices in rupees that everyone can follow.</p>
+<p class="muted">Every bid on AUCTRA is checked on our servers before it counts. Sellers cannot
+bid on their own lots, minimum increments are enforced automatically, and when the countdown
+hits zero the result is recorded for both sides. No last-second phone calls. No "sorry, sold
+to someone else."</p>
+<p class="muted">We are still small, and we like it that way for now. A real person in our
+Gulberg office reads every reported listing, and support answers Monday to Saturday, usually
+within one business day. If a lot ends on a Sunday night and something looks off, message us
+anyway — ending-soon auctions get looked at first.</p>
+<div class="grid grid-4" style="margin-top:2rem">
+  <div class="card stat-card"><b data-counter="{{ stats.members }}">0</b><span class="muted">Members</span></div>
+  <div class="card stat-card"><b data-counter="{{ stats.auctions }}">0</b><span class="muted">Auctions listed</span></div>
+  <div class="card stat-card"><b data-counter="{{ stats.bids }}">0</b><span class="muted">Bids placed</span></div>
+  <div class="card stat-card"><b data-counter="{{ stats.categories }}">0</b><span class="muted">Categories</span></div>
+</div>
+<h2>How we run the floor</h2>
+<p class="muted"><b style="color:var(--text)">Everything in the open.</b> Full bid history on
+every lot, starting price and increment shown before you bid, reserve prices declared as
+"reserve not met" instead of quietly vanishing.<br>
+<b style="color:var(--text)">Fair bidding.</b> A Rs 5,000 increment on sneakers and Rs 100,000
+on a collector car — whatever the seller sets, the server enforces it for everyone equally.<br>
+<b style="color:var(--text)">Sellers with a track record.</b> Reviews after every win, a report
+button on every listing, and accounts that shill-bid or sell counterfeits get removed, not
+warned forever.</p>
+<a class="btn" href="{% url 'auction_list' %}">Explore live auctions</a>
+</div></section>
+{% endblock %}

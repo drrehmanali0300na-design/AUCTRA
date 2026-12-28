@@ -1,0 +1,20 @@
+{% extends "dashboard/base.html" %}
+{% load auctra_tags %}
+{% block title %}Seller Overview — AUCTRA{% endblock %}
+{% block dash_content %}
+
+<h1>Seller Overview</h1><p class="muted">Your shop floor on AUCTRA.</p>
+<div class="grid grid-4">
+<div class="card stat-card"><b>{{ active }}</b><span class="muted">Active listings</span></div>
+<div class="card stat-card"><b>{{ ended }}</b><span class="muted">Completed</span></div>
+<div class="card stat-card"><b>{{ total_bids }}</b><span class="muted">Bids received</span></div>
+<div class="card stat-card"><b>{{ revenue|money }}</b><span class="muted">Total sales</span></div>
+</div>
+<p class="muted" style="margin-top:1rem">Seller rating: {% if avg_rating %}★ {{ avg_rating|floatformat:1 }} / 5{% else %}No reviews yet{% endif %}</p>
+<a class="btn" href="{% url 'create_auction' %}">+ Create Auction</a>
+<a class="btn btn-ghost" href="{% url 'my_listings' %}">My Listings</a>
+<h2 style="margin-top:2rem">Recent Listings</h2>
+<div class="grid grid-3">{% for listing in recent %}{% include "partials/auction_card.html" %}
+{% empty %}<div class="card empty">No listings yet. Create your first auction.</div>{% endfor %}</div>
+
+{% endblock %}

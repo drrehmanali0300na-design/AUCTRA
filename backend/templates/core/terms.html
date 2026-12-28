@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Terms & Conditions — AUCTRA{% endblock %}
+{% block content %}
+<section class="section"><div class="container prose">
+<span class="eyebrow">Legal</span>
+<h1>Terms &amp; Conditions</h1>
+<p class="muted">Last updated: {% now "F Y" %}. By using AUCTRA you agree to these terms. We have
+kept them readable; the short version is: bid honestly, describe honestly, and honour the
+result.</p>
+
+<h2>Your account</h2>
+<p class="muted">You must be 18 or older to bid or sell. One person, one account — extra accounts
+created to bid on your own lots, dodge a suspension or inflate prices will be closed. You are
+responsible for activity under your account, so keep your password to yourself and tell us
+straight away if you think someone else has it.</p>
+
+<h2>Bidding</h2>
+<p class="muted">All prices on AUCTRA are in Pakistani rupees (PKR). A bid is a binding offer to
+buy at the bid amount and cannot be retracted. Each lot has a minimum increment set by the
+seller — Rs 5,000 on a pair of sneakers, Rs 100,000 on a collector car — and bids below the
+minimum next bid are rejected by the server. Sellers may not bid on their own listings,
+directly, through a relative, or through a second account. Shill bidding ends accounts.</p>
+
+<h2>Listings</h2>
+<p class="muted">Sellers must own what they list, describe it accurately — condition, defects,
+paperwork, what is and is not included — and use their own photos. Counterfeit, stolen,
+prohibited or illegal items will be removed and the account may be suspended without notice.
+A listing can be cancelled only before the first bid; after that, it runs to its scheduled
+end and the seller must honour the result.</p>
+
+<h2>Results and payment</h2>
+<p class="muted">The highest valid bid at the scheduled end wins, subject to any reserve price.
+AUCTRA's server records are the authoritative record of bids and results. AUCTRA provides the
+auction platform and does not currently hold or process payment: the contract of sale is
+between buyer and seller, who should contact each other within 48 hours of the result and
+agree payment and delivery. Courier, insurance and transfer costs are the buyer's unless the
+listing says otherwise. For high-value lots, we strongly recommend inspecting in person and
+paying by traceable bank transfer rather than cash to a stranger.</p>
+
+<h2>Fees</h2>
+<p class="muted">Registration, bidding and — during our launch period — listing are free, and
+AUCTRA charges no commission on sales at present. If fees are introduced, they will be
+announced in advance and will never apply retroactively to auctions already running.</p>
+
+<h2>Reports and moderation</h2>
+<p class="muted">Any member can report a listing. Our team reviews reports within 24 hours,
+Monday to Saturday, and may edit, suspend or remove listings and accounts that break these
+terms. Reviews must reflect a genuine transaction; fake reviews, positive or negative, are
+removed.</p>
+
+<h2>Liability</h2>
+<p class="muted">We work hard to keep the floor fair, but AUCTRA is the marketplace, not the
+seller: we do not inspect every item and cannot guarantee that a listing is exactly as
+described. Nothing in these terms limits liability that cannot be limited by law. These terms
+are governed by the laws of Pakistan, and disputes will be handled by the courts of Lahore.</p>
+
+<h2>Questions</h2>
+<p class="muted">Anything unclear? Ask before you bid, not after you win — through the
+<a href="{% url 'contact' %}">contact page</a> or support@auctra.example, Monday to Saturday,
+10am to 7pm PKT.</p>
+</div></section>
+{% endblock %}

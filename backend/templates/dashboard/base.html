@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container dash">
+  <aside class="sidebar">
+    <div class="seller-line" style="margin-bottom:.4rem">
+      <span class="avatar">{{ user.username|slice:":2"|upper }}</span>
+      <div><b>{{ user.profile.name }}</b><div class="small muted">@{{ user.username }} · {{ user.profile.get_role_display }}</div></div>
+    </div>
+    <h4>Buyer</h4>
+    <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Overview</a>
+    <a href="{% url 'my_bids' %}" class="{% if request.resolver_match.url_name == 'my_bids' %}active{% endif %}">My Bids</a>
+    <a href="{% url 'watchlist' %}" class="{% if request.resolver_match.url_name == 'watchlist' %}active{% endif %}">Watchlist</a>
+    <a href="{% url 'won' %}" class="{% if request.resolver_match.url_name == 'won' %}active{% endif %}">Won Auctions</a>
+    <a href="{% url 'bid_history' %}" class="{% if request.resolver_match.url_name == 'bid_history' %}active{% endif %}">Bid History</a>
+    <a href="{% url 'notifications' %}" class="{% if request.resolver_match.url_name == 'notifications' %}active{% endif %}">Notifications</a>
+    <h4>Seller</h4>
+    <a href="{% url 'seller_overview' %}" class="{% if request.resolver_match.url_name == 'seller_overview' %}active{% endif %}">Seller Overview</a>
+    <a href="{% url 'create_auction' %}" class="{% if request.resolver_match.url_name == 'create_auction' %}active{% endif %}">Create Auction</a>
+    <a href="{% url 'my_listings' %}" class="{% if request.resolver_match.url_name == 'my_listings' %}active{% endif %}">My Listings</a>
+    <a href="{% url 'seller_performance' %}" class="{% if request.resolver_match.url_name == 'seller_performance' %}active{% endif %}">Performance</a>
+    <a href="{% url 'seller_profile' user.username %}">My Seller Profile</a>
+    <h4>Account</h4>
+    <a href="{% url 'profile' %}" class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">My Profile</a>
+    <a href="{% url 'settings' %}" class="{% if request.resolver_match.url_name == 'settings' %}active{% endif %}">Account Settings</a>
+    {% if user.is_staff %}
+    <h4>Admin</h4>
+    <a href="{% url 'admin_dashboard' %}">Admin Dashboard</a>
+    <a href="{% url 'admin_users' %}">User Management</a>
+    <a href="{% url 'admin_auctions' %}">Auction Management</a>
+    <a href="{% url 'admin_categories' %}">Categories</a>
+    <a href="{% url 'admin_bids' %}">Bid Monitoring</a>
+    <a href="{% url 'admin_reports' %}">Reports &amp; Analytics</a>
+    {% endif %}
+  </aside>
+  <section>{% block dash_content %}{% endblock %}</section>
+</div>
+{% endblock %}

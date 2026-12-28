@@ -1,0 +1,18 @@
+{% extends "dashboard/base.html" %}
+{% load auctra_tags %}
+{% block title %}Notifications — AUCTRA{% endblock %}
+{% block dash_content %}
+
+<h1>Notifications</h1>
+<form method="post" style="margin-bottom:1rem">{% csrf_token %}
+<button class="btn btn-ghost btn-sm" type="submit">Mark all as read</button></form>
+<div class="grid" style="gap:.8rem">
+{% for n in notifications %}<div class="card" style="padding:1.1rem 1.3rem">
+<b>{% if not n.is_read %}● {% endif %}{{ n.title }}</b>
+<p class="muted" style="margin:.3rem 0">{{ n.message }}</p>
+<span class="small muted">{{ n.created_at|date:"M j, Y H:i" }}</span>
+{% if n.url %} · <a href="{{ n.url }}">Open</a>{% endif %}</div>
+{% empty %}<div class="card empty">No notifications yet.</div>{% endfor %}
+</div>
+
+{% endblock %}

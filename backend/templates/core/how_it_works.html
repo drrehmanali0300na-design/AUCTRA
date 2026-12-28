@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}How AUCTRA Works{% endblock %}
+{% block content %}
+<section class="section"><div class="container">
+<span class="eyebrow">How It Works</span>
+<h1>From first click to final hammer.</h1>
+<p class="muted" style="max-width:720px">Whether you are chasing a Moonwatch in Karachi or
+selling your grandfather's rug from Multan, the flow is the same six steps. Prices are in
+rupees, bids update live, and nobody — including the seller — can quietly nudge the price.</p>
+<div class="grid grid-3" style="margin-top:2rem">
+  <div class="card step-card"><div class="step-num">1</div><h3>Create your account</h3>
+    <p class="muted">Register free as a buyer, a seller, or both. Add your city so buyers know
+    whether pickup is a rickshaw ride away or a courier across the country. Your dashboard
+    keeps track of bids, watchlist and wins.</p>
+    <a href="{% url 'register' %}">Register →</a></div>
+  <div class="card step-card"><div class="step-num">2</div><h3>Find your lot</h3>
+    <p class="muted">Search live auctions by category, price in Rs and ending time. Star the
+    lots you are serious about — the watchlist is how you avoid discovering, at 11:58pm, that
+    the auction you wanted ended at 11:55.</p>
+    <a href="{% url 'auction_list' %}">Browse auctions →</a></div>
+  <div class="card step-card"><div class="step-num">3</div><h3>Place your bid</h3>
+    <p class="muted">Your bid must beat the current price by at least the seller's increment —
+    Rs 5,000 on sneakers, Rs 25,000 on a Submariner, more on cars. New bids appear on the page
+    instantly, and we notify you the moment you are outbid.</p></div>
+  <div class="card step-card"><div class="step-num">4</div><h3>Win &amp; settle</h3>
+    <p class="muted">When the countdown ends, the highest valid bid wins (reserve permitting).
+    Winner and seller are notified immediately; contact each other within 48 hours, agree
+    payment — bank transfer is the norm — and arrange pickup or insured courier.</p></div>
+  <div class="card step-card"><div class="step-num">5</div><h3>Sell with confidence</h3>
+    <p class="muted">List in minutes: honest photos, starting price, increment and schedule.
+    Mention the things buyers actually ask about — box and papers, registration city, shutter
+    count — and watch bids from your seller dashboard.</p>
+    <a href="{% url 'create_auction' %}">Start selling →</a></div>
+  <div class="card step-card"><div class="step-num">6</div><h3>Stay protected</h3>
+    <p class="muted">Every bid is validated on our servers, sellers cannot bid on their own
+    lots, and reviews follow sellers from sale to sale. Spot something suspicious? Report it
+    and a person in Lahore will look within 24 hours.</p>
+    <a href="{% url 'faq' %}">Read the FAQ →</a></div>
+</div>
+</div></section>
+{% endblock %}

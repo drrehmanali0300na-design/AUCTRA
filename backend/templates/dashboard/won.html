@@ -1,0 +1,15 @@
+{% extends "dashboard/base.html" %}
+{% load auctra_tags %}
+{% block title %}Won Auctions — AUCTRA{% endblock %}
+{% block dash_content %}
+
+<h1>Won Auctions</h1><p class="muted">Congratulations — these lots are yours.</p>
+<div class="table-wrap"><table><thead><tr><th>Auction</th><th>Seller</th><th>Winning price</th><th>Closed</th><th></th></tr></thead>
+<tbody>{% for r in results %}<tr><td><a href="{{ r.listing.get_absolute_url }}">{{ r.listing.title }}</a></td>
+<td><a href="{% url 'seller_profile' r.listing.seller.username %}">{{ r.listing.seller.username }}</a></td>
+<td>{{ r.final_price|money }}</td><td>{{ r.closed_at|date:"M j, Y" }}</td>
+<td><a class="btn btn-sm btn-ghost" href="{{ r.listing.get_absolute_url }}">Review seller</a></td></tr>
+{% empty %}<tr><td colspan="5" class="muted">No wins yet — your first hammer is coming.</td></tr>{% endfor %}
+</tbody></table></div>
+
+{% endblock %}

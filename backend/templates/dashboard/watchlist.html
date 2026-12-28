@@ -1,0 +1,12 @@
+{% extends "dashboard/base.html" %}
+{% load auctra_tags %}
+{% block title %}Watchlist — AUCTRA{% endblock %}
+{% block dash_content %}
+
+<h1>Watchlist</h1><p class="muted">Lots you are keeping an eye on.</p>
+<div class="grid grid-3">
+{% for entry in entries %}{% with listing=entry.listing %}{% include "partials/auction_card.html" %}{% endwith %}
+{% empty %}<div class="card empty">Your watchlist is empty. Tap ☆ on any auction to watch it.</div>{% endfor %}
+</div>
+
+{% endblock %}

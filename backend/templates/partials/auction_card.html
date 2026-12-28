@@ -1,0 +1,44 @@
+{% load auctra_tags %}
+<article class="card auction-card">
+  <div class="card-media">
+    {% if listing.primary_image %}
+      <img src="{{ listing.primary_image }}" alt="{{ listing.title }}" loading="lazy">
+    {% else %}
+      <div style="height:100%;display:grid;place-items:center;font-size:3.4rem;background:linear-gradient(140deg,#152741,#0D192B)">🔨</div>
+    {% endif %}
+    <span class="status-chip {% if listing.is_live %}status-live{% elif listing.is_upcoming %}status-upcoming{% else %}status-ended{% endif %}">
+      {% if listing.is_live %}<span class="pulse"></span>{% endif %}{{ listing.status_label }}
+    </span>
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'toggle_watchlist' listing.slug %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="watch-btn {% if listing.pk in watched_ids %}active{% endif %}" type="submit"
+                title="Watchlist" aria-label="Toggle watchlist">★</button>
+      </form>
+    {% endif %}
+  </div>
+  <div class="card-body">
+    <div class="small muted">{{ listing.category.name }} · {{ listing.get_condition_display }}{% if listing.location %} · {{ listing.location }}{% endif %}</div>
+    <h3><a href="{{ listing.get_absolute_url }}" style="color:var(--text)">{{ listing.title }}</a></h3>
+    <div class="price-row">
+      <div>
+        <div class="small muted">{% if listing.bid_count %}Current bid{% else %}Starting price{% endif %}</div>
+        <div class="current-bid">{{ listing.current_price|money }}</div>
+      </div>
+      <div style="text-align:right">
+        <div class="small muted">{{ listing.bid_count }} bid{{ listing.bid_count|pluralize }}</div>
+        {% if listing.is_live %}<div class="countdown" data-countdown="{{ listing.end_at|date:'c' }}">--:--:--</div>
+        {% elif listing.is_upcoming %}<div class="small">Starts {{ listing.start_at|date:"M j, H:i" }}</div>
+        {% else %}<div class="small muted">Ended {{ listing.end_at|date:"M j" }}</div>{% endif %}
+      </div>
+    </div>
+    <div class="seller-line">
+      <span class="avatar">{{ listing.seller.username|initials }}</span>
+      <a href="{% url 'seller_profile' listing.seller.username %}">{{ listing.seller.profile.name }}</a>
+    </div>
+    <a class="btn btn-block" style="margin-top:.9rem" href="{{ listing.get_absolute_url }}">
+      {% if listing.is_live %}Bid Now{% else %}View Details{% endif %}
+    </a>
+  </div>
+</article>

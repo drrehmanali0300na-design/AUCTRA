@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}AUCTRA FAQ{% endblock %}
+{% block content %}
+<section class="section"><div class="container prose">
+<span class="eyebrow">FAQ</span>
+<h1>Frequently asked questions</h1>
+
+<h2>How do I place a bid?</h2>
+<p class="muted">Open any live auction, enter an amount at or above the "minimum next bid"
+shown on the page, and confirm. You need an account — it takes a minute — and you cannot bid
+on your own listing. That last rule is enforced by the server, not just hidden in the page.</p>
+
+<h2>What is the minimum bid increment?</h2>
+<p class="muted">Each seller sets one for their lot. It might be Rs 5,000 on a pair of sneakers,
+Rs 25,000 on a Rolex, or Rs 100,000 on a classic car. Every new bid has to beat the current
+price by at least that much, so if a watch is sitting at Rs 2,450,000 with a Rs 25,000
+increment, your next bid starts at Rs 2,475,000. You can always bid more than the minimum if
+you want to make a point.</p>
+
+<h2>Are bids binding? Can I take one back?</h2>
+<p class="muted">Yes, a bid is a binding offer, and no, it cannot be retracted. Bid the amount
+you are genuinely willing to pay, in rupees, and remember that delivery or courier charges are
+usually on top unless the listing says otherwise. If you typed an extra zero, contact support
+immediately — before the auction ends, not after.</p>
+
+<h2>What happens when an auction ends?</h2>
+<p class="muted">The highest valid bid wins, as long as any reserve price has been met. Both
+winner and seller get a notification straight away, and the lot shows up in the buyer's Won
+Auctions page. From there you arrange payment and delivery with each other — most people use
+bank transfer, and for big-ticket lots in the same city, meeting at a bank branch is common
+and sensible.</p>
+
+<h2>Does AUCTRA hold my payment?</h2>
+<p class="muted">Not yet. AUCTRA runs the auction and records the result, but payment currently
+goes directly between buyer and seller. That is exactly why seller reviews matter, and why we
+suggest inspecting high-value items in person — a car in Islamabad, a watch in Clifton —
+before transferring anything.</p>
+
+<h2>Can I cancel my listing?</h2>
+<p class="muted">Yes, from My Listings, but only before the first bid lands. Once someone has
+bid, the auction runs to its scheduled end. That protects bidders who may have passed on
+another lot to chase yours.</p>
+
+<h2>How do I know a seller is trustworthy?</h2>
+<p class="muted">Read their profile and reviews from previous buyers, and look for specifics:
+box and papers on a watch, registration city on a car, a certificate with jewellery. Vague
+listings with stock photos deserve vague levels of trust. You can also report any listing and
+our moderation team in Lahore reviews reports within 24 hours, Monday to Saturday.</p>
+
+<h2>Do bids really update live?</h2>
+<p class="muted">Yes. Auction pages receive new bids over WebSockets the moment they are
+placed, and you will get a notification if someone outbids you. If your connection drops —
+load-shedding happens — the normal bid form still works when you are back.</p>
+
+<h2>What does it cost to join or sell?</h2>
+<p class="muted">Registration and bidding are free. During our launch period, listing is free
+too and AUCTRA charges no commission on sales. If that changes, sellers will hear about it
+well in advance, not in fine print.</p>
+
+<h2>Something went wrong. Who do I talk to?</h2>
+<p class="muted">Use the <a href="{% url 'contact' %}">contact page</a> or write to
+support@auctra.example. We reply within one business day, Monday to Saturday, 10am to 7pm PKT.
+If your auction ends tonight, put the lot title in the subject line so we can jump on it.</p>
+</div></section>
+{% endblock %}

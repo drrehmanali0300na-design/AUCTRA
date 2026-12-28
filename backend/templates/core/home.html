@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% load static auctra_tags %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Live now · bidding in PKR</span>
+      <h1>Discover. Bid. <span style="color:var(--cyan)">Win.</span></h1>
+      <p class="lead">A Submariner in Karachi, a restored Mustang in Islamabad, a first edition
+      sitting in a Lahore bookseller's back room. AUCTRA puts Pakistan's collectors on one live
+      auction floor — prices in rupees, bids validated on the server, no shill bidding games.</p>
+      <form method="get" action="{% url 'auction_list' %}" class="newsletter" style="max-width:520px;margin-top:1.2rem">
+        <input type="search" name="q" placeholder="Try “Rolex”, “Mustang”, “Persian rug”…" aria-label="Search auctions">
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <div class="hero-cta">
+        <a class="btn" href="{% url 'auction_list' %}">Explore Auctions</a>
+        <a class="btn btn-ghost" href="{% url 'create_auction' %}">Start Selling</a>
+      </div>
+      <div class="hero-stats">
+        <div><b data-counter="{{ stats.live_auctions }}">0</b><span>Live auctions</span></div>
+        <div><b data-counter="{{ stats.total_bids }}">0</b><span>Bids placed</span></div>
+        <div><b data-counter="{{ stats.members }}">0</b><span>Members</span></div>
+      </div>
+    </div>
+    <div class="hero-3d" id="hero-3d" aria-label="3D auction gavel scene">
+      <div class="hero-fallback"><div><div class="gavel">🔨</div><p class="muted">The AUCTRA auction floor</p></div></div>
+      <div class="live-chip"><span class="pulse"></span>{{ stats.live_auctions }} auctions live now</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:1rem">
+  <div class="container">
+    <div class="section-head"><div><h2>Featured Auctions</h2><p class="muted">The lots our team keeps refreshing. Verified sellers, honest photos, reserve prices set before bidding opened.</p></div>
+      <a href="{% url 'auction_list' %}?status=featured">View all featured →</a></div>
+    <div class="grid grid-4">
+      {% for listing in featured %}{% include "partials/auction_card.html" %}
+      {% empty %}<div class="card empty">No featured auctions yet. <a href="{% url 'create_auction' %}">List the first one</a>.</div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--bg2)">
+  <div class="container">
+    <div class="section-head"><div><h2>Ending Soon</h2><p class="muted">Under 24 hours left on these. Once the timer hits zero, the highest valid bid takes it home.</p></div>
+      <a href="{% url 'auction_list' %}?sort=ending">All ending soon →</a></div>
+    <div class="grid grid-4">
+      {% for listing in ending_soon %}{% include "partials/auction_card.html" %}
+      {% empty %}<div class="card empty">Nothing ending soon right now.</div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><h2>Popular Categories</h2><p class="muted">Watches move fastest on Fridays. Cars need a weekend. Pick your poison.</p></div>
+      <a href="{% url 'category_list' %}">All categories →</a></div>
+    <div class="grid grid-4">
+      {% for cat in categories %}
+      <a class="card category-card" href="{% url 'auction_list' %}?category={{ cat.slug }}">
+        <div class="category-icon">{{ cat.icon|default:"🏷️" }}</div>
+        <h3>{{ cat.name }}</h3>
+        <p class="muted small">{{ cat.listing_count }} listing{{ cat.listing_count|pluralize }}</p>
+      </a>
+      {% empty %}<div class="card empty">Categories coming soon.</div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--bg2)">
+  <div class="container">
+    <div class="section-head"><div><h2>Live Right Now</h2><p class="muted">Just listed and already drawing bids from Karachi to Rawalpindi.</p></div>
+      <a href="{% url 'auction_list' %}">Browse all →</a></div>
+    <div class="grid grid-4">
+      {% for listing in live_latest %}{% include "partials/auction_card.html" %}
+      {% empty %}<div class="card empty">No live auctions yet.</div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 style="text-align:center">How AUCTRA Works</h2>
+    <p class="muted" style="text-align:center;max-width:640px;margin:0 auto 2rem">No auction-house membership, no paddle number. Just an account and a maximum you are willing to pay.</p>
+    <div class="grid grid-3">
+      <div class="card step-card"><div class="step-num">1</div><h3>Discover</h3>
+        <p class="muted">Search by brand or city, filter by price in rupees, and watchlist the lots you do not want to lose track of.</p></div>
+      <div class="card step-card"><div class="step-num">2</div><h3>Bid</h3>
+        <p class="muted">Every bid is checked on our server before it counts — minimum increment, auction still open, not your own listing. Outbid? You will know within seconds.</p></div>
+      <div class="card step-card"><div class="step-num">3</div><h3>Win</h3>
+        <p class="muted">Timer ends, highest valid bid wins, both sides get notified. Your dashboard keeps the full history of every lot you chased.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:1.6rem"><a class="btn btn-ghost" href="{% url 'how_it_works' %}">Full guide</a></div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--bg2)">
+  <div class="container">
+    <h2>Sellers People Come Back To</h2>
+    <div class="grid grid-4">
+      {% for seller in featured_sellers %}
+      <div class="card" style="padding:1.5rem;text-align:center">
+        <span class="avatar" style="width:58px;height:58px;font-size:1.15rem">{{ seller.username|initials }}</span>
+        <h3 style="margin-top:.7rem"><a href="{% url 'seller_profile' seller.username %}" style="color:var(--text)">{{ seller.profile.name }}</a></h3>
+        <p class="muted small">{{ seller.listing_count }} active listing{{ seller.listing_count|pluralize }}
+          {% if seller.avg_rating %}· ★ {{ seller.avg_rating|floatformat:1 }}{% endif %}</p>
+        <a class="btn btn-ghost btn-sm" href="{% url 'seller_profile' seller.username %}">View listings</a>
+      </div>
+      {% empty %}<div class="card empty">Sellers will appear here once listings go live.</div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if testimonials %}
+<section class="section">
+  <div class="container">
+    <h2>Recent Buyers, In Their Words</h2>
+    <div class="grid grid-3">
+      {% for review in testimonials %}
+      <div class="card testimonial">
+        <div class="stars">{% for i in "12345" %}{% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}{% endfor %}</div>
+        <p>“{{ review.comment|default:"Smooth bidding and a great seller." }}”</p>
+        <p class="muted small">— {{ review.reviewer.username }} on {{ review.seller.username }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="{% static 'js/hero3d.js' %}"></script>
+<script>
+  if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    gsap.from(".hero h1, .hero .lead, .hero-cta", {y: 26, opacity: 0, duration: .9, stagger: .12, ease: "power3.out"});
+    gsap.from(".hero-3d", {y: 34, opacity: 0, duration: 1.05, ease: "power3.out"});
+  }
+</script>
+{% endblock %}

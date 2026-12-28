@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy — AUCTRA{% endblock %}
+{% block content %}
+<section class="section"><div class="container prose">
+<span class="eyebrow">Legal</span>
+<h1>Privacy Policy</h1>
+<p class="muted">Last updated: {% now "F Y" %}. This is the short, honest version of what AUCTRA
+collects, why we need it, and what we never do with it.</p>
+
+<h2>What we collect</h2>
+<p class="muted">The account details you give us — username, email, display name, city, and a
+phone number if you choose to add one. Then the activity that makes an auction work: listings
+you create, bids you place, lots you watch, notifications we send you, reviews you write, and
+messages you send through the contact form. That is mostly it. We do not ask for your CNIC to
+browse or bid, and your phone number is never shown on your public profile.</p>
+
+<h2>What other members can see</h2>
+<p class="muted">Your display name, city, listings, reviews and bid amounts on lots you have bid
+on — a public bid history is the whole point of a fair auction. Your email address and phone
+number stay private unless you share them with a buyer or seller yourself while arranging a
+sale.</p>
+
+<h2>How we use it</h2>
+<p class="muted">To run auctions and validate bids, tell you when you have been outbid or have
+won, spot shill bidding and other fraud, and answer your support messages. We do not sell your
+personal information, and we do not hand it to advertisers. If we ever send a newsletter, it
+will be because you signed up for one, and unsubscribing will take one click.</p>
+
+<h2>Passwords, cookies and security</h2>
+<p class="muted">Passwords are stored only as salted hashes through Django's authentication
+system — nobody at AUCTRA can read yours, which is also why we can only ever send you a reset
+link, never your password. Sessions use secure, HTTP-only cookies, and production deployments
+enforce HTTPS. We use the cookies needed to keep you logged in and the site working, not
+third-party advertising trackers.</p>
+
+<h2>How long we keep things</h2>
+<p class="muted">Contact-form messages are kept for up to 12 months so we can follow up on a
+dispute. Bid and result records for completed auctions are kept longer, because both buyer and
+seller may need them as proof of what was agreed. If an account is removed for fraud, we keep
+enough of a record to stop the same person simply re-registering.</p>
+
+<h2>Your choices</h2>
+<p class="muted">Update your profile any time from Account Settings. To request a copy of your
+data or ask us to delete your account, write to privacy@auctra.example from the email on the
+account; we will confirm and act within 14 days, subject to the completed-auction records
+mentioned above.</p>
+
+<h2>Contact</h2>
+<p class="muted">Privacy questions: privacy@auctra.example, or through our
+<a href="{% url 'contact' %}">contact page</a>. Our office is in Gulberg, Lahore, and support
+hours are Monday to Saturday, 10am to 7pm PKT.</p>
+</div></section>
+{% endblock %}

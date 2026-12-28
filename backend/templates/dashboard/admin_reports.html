@@ -1,0 +1,33 @@
+{% extends "dashboard/base.html" %}
+{% load auctra_tags %}
+{% block title %}Reports & Analytics — AUCTRA{% endblock %}
+{% block dash_content %}
+
+<h1>Reports &amp; Analytics</h1>
+<div class="grid grid-3">
+<div class="card stat-card"><b>{{ revenue|money }}</b><span class="muted">Sales volume</span></div>
+<div class="card stat-card"><b>{{ sold }}</b><span class="muted">Auctions sold</span></div>
+<div class="card stat-card"><b>{{ unsold }}</b><span class="muted">Ended unsold</span></div>
+</div>
+<h2 style="margin-top:2rem">Listings by Category</h2>
+<div class="table-wrap"><table><thead><tr><th>Category</th><th>Listings</th><th>Bids</th></tr></thead>
+<tbody>{% for row in by_category %}<tr><td>{{ row.category__name }}</td><td>{{ row.total }}</td><td>{{ row.bids }}</td></tr>
+{% empty %}<tr><td colspan="3" class="muted">No data yet.</td></tr>{% endfor %}</tbody></table></div>
+<h2 style="margin-top:2rem">Listing Reports</h2>
+<div class="table-wrap"><table><thead><tr><th>Listing</th><th>Reporter</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
+<tbody>{% for r in reports %}<tr><td><a href="{{ r.listing.get_absolute_url }}">{{ r.listing.title }}</a></td>
+<td>{{ r.reporter.username }}</td><td>{{ r.reason }}{% if r.details %}<div class="small muted">{{ r.details }}</div>{% endif %}</td>
+<td>{{ r.get_status_display }}</td>
+<td><form method="post" class="newsletter">{% csrf_token %}
+<input type="hidden" name="report_id" value="{{ r.pk }}">
+<select name="status" aria-label="Report status">
+<option value="reviewed">Reviewed</option><option value="dismissed">Dismissed</option><option value="open">Open</option>
+</select><button class="btn btn-sm" type="submit">Update</button></form></td></tr>
+{% empty %}<tr><td colspan="5" class="muted">No reports. The floor is clean.</td></tr>{% endfor %}</tbody></table></div>
+<h2 style="margin-top:2rem">Contact Messages</h2>
+<div class="table-wrap"><table><thead><tr><th>From</th><th>Subject</th><th>Message</th><th>Received</th></tr></thead>
+<tbody>{% for m in messages %}<tr><td>{{ m.name }}<div class="small muted">{{ m.email }}</div></td>
+<td>{{ m.subject|default:"—" }}</td><td>{{ m.message|truncatechars:120 }}</td><td>{{ m.created_at|date:"M j, H:i" }}</td></tr>
+{% empty %}<tr><td colspan="4" class="muted">No messages yet.</td></tr>{% endfor %}</tbody></table></div>
+
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "dashboard/base.html" %}
+{% load auctra_tags %}
+{% block title %}Account Settings — AUCTRA{% endblock %}
+{% block dash_content %}
+
+<h1>{% if request.resolver_match.url_name == 'profile' %}My Profile{% else %}Account Settings{% endif %}</h1>
+<p class="muted">Update your public profile, role and contact details.</p>
+<div class="form-card" style="max-width:680px">
+<form method="post" enctype="multipart/form-data" novalidate>
+{% csrf_token %}{{ form.non_field_errors }}
+{% for field in form %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>
+{{ field }}{{ field.errors }}{% endfor %}
+<button class="btn" type="submit">Save Changes</button>
+</form></div>
+<p class="small muted" style="margin-top:1rem">Need a new password? <a href="{% url 'password_reset' %}">Reset it by email</a>.</p>
+
+{% endblock %}
